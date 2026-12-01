@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graveyard</title>
+<meta name="description" content="Private side projects that still have a pulse. The public portfolio is not buried here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #07080c;
+    --ink: #e7e1d4;
+    --dim: #9a9286;
+    --moss: #7f9a62;
+    --stone: #d7d0c3;
+    --stone-edge: #8d8678;
+    --carve: #2c2822;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    color: var(--ink);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    background:
+      radial-gradient(420px 220px at 78% 12%, rgba(231, 225, 212, 0.16), transparent 70%),
+      radial-gradient(900px 420px at 50% 110%, #1a2218 0%, transparent 55%),
+      linear-gradient(180deg, #05060a 0%, #0c1016 42%, #141910 100%);
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 64% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 81% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 43% 6%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 91% 9%, #fff 50%, transparent 51%);
+    opacity: 0.55;
+  }
+  .moon {
+    position: absolute;
+    top: 36px;
+    right: 9vw;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f4efe4, #c9c0ae 62%, #8d8678);
+    box-shadow: 0 0 80px 18px rgba(231, 225, 212, 0.18);
+  }
+  .moon::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(90, 82, 70, 0.28);
+    top: 28px;
+    left: 22px;
+    box-shadow: 22px 16px 0 4px rgba(90, 82, 70, 0.18);
+  }
+  header {
+    position: relative;
+    z-index: 2;
+    padding: 72px 8vw 12px;
+    max-width: 920px;
+  }
+  .mark {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(64px, 12vw, 128px);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  .mark em { font-style: italic; color: #f3ecdf; }
+  .lede {
+    max-width: 46ch;
+    color: var(--dim);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 18px 0 0;
+  }
+  .yard {
+    position: relative;
+    z-index: 2;
+    height: 1280px;
+    margin: 36px 5vw 0;
+  }
+  .plot {
+    position: absolute;
+    width: 230px;
+  }
+  .plot:nth-child(1) { left: 2%; top: 0; }
+  .plot:nth-child(2) { left: 36%; top: 86px; }
+  .plot:nth-child(3) { right: 3%; top: 8px; }
+  .plot:nth-child(4) { left: 14%; top: 390px; }
+  .plot:nth-child(5) { left: 48%; top: 450px; }
+  .plot:nth-child(6) { right: 6%; top: 360px; }
+  .plot:nth-child(7) { left: 6%; top: 780px; }
+  .plot:nth-child(8) { left: 40%; top: 820px; }
+  .plot:nth-child(9) { right: 2%; top: 736px; }
+  a.stone {
+    display: block;
+    width: min(220px, 100%);
+    min-height: 250px;
+    padding: 54px 18px 22px;
+    text-decoration: none;
+    color: var(--carve);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.28), transparent 28%),
+      linear-gradient(160deg, #e7e0d4, var(--stone) 40%, #b7b0a2);
+    border-radius: 110px 110px 10px 10px;
+    box-shadow:
+      inset 0 -18px 0 rgba(70, 64, 54, 0.08),
+      8px 16px 0 rgba(0, 0, 0, 0.28);
+    transform: rotate(var(--tilt, -1.5deg));
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  a.stone:hover, a.stone:focus-visible {
+    transform: rotate(0deg) translateY(-10px);
+    box-shadow: 10px 22px 0 rgba(0, 0, 0, 0.34);
+    outline: none;
+  }
+  .rip {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    opacity: 0.55;
+  }
+  .name {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 34px;
+    line-height: 0.95;
+    margin: 10px 0 14px;
+  }
+  .epitaph {
+    font-size: 11px;
+    line-height: 1.45;
+    color: #4a453c;
+    min-height: 48px;
+  }
+  .url {
+    display: block;
+    margin-top: 16px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    color: #3e4a32;
+    word-break: break-all;
+  }
+  .ground {
+    position: relative;
+    z-index: 3;
+    height: 92px;
+    margin-top: 8px;
+    background:
+      radial-gradient(120px 28px at 10% 0, #1c2418, transparent 70%),
+      radial-gradient(160px 36px at 40% 0, #24301e, transparent 70%),
+      radial-gradient(140px 30px at 72% 0, #1a2216, transparent 70%),
+      linear-gradient(180deg, transparent, #10160e 28%, #0c120b);
+  }
+  footer {
+    position: relative;
+    z-index: 4;
+    padding: 8px 8vw 36px;
+    color: var(--dim);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer a { color: var(--moss); }
+  @media (max-width: 800px) {
+    .moon { width: 64px; height: 64px; top: 22px; right: 18px; }
+    header { padding-top: 48px; }
+    .yard {
+      position: static;
+      height: auto;
+      margin: 28px 8vw 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 56px;
+    }
+    .plot, .plot:nth-child(n) {
+      position: static;
+      width: min(280px, 100%);
+    }
+    a.stone { width: min(280px, 100%); min-height: 210px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.stone { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="moon" aria-hidden="true"></div>
+  <header>
+    <h1 class="mark">Grave<em>yard</em></h1>
+    <p class="lede">Side projects with a live link. The portfolio is not buried here.</p>
+  </header>
+  <main class="yard">
+    <div class="plot" style="--tilt:-2deg">
+      <a class="stone" href="https://scripted-app.vercel.app">
+        <div class="rip">rip</div>
+        <div class="name">Scripted</div>
+        <div class="epitaph">Article feed. Anyone can read. Sign in to write. Kept off the resume.</div>
+        <span class="url">scripted-app.vercel.app</span>
+      </a>
+    </div>
+    <div class="plot" style="--tilt:1.6deg">
+      <a class="stone" href="https://nocturne-pdf-one.vercel.app">
+        <div class="rip">rip</div>
+        <div class="name">Nocturne</div>
+        <div class="epitaph">Dark and blue night-mode PDF converter. Paste a link or upload, then download.</div>
+        <span class="url">nocturne-pdf-one.vercel.app</span>
+      </a>
+    </div>
+    <div class="plot" style="--tilt:-1deg">
+      <a class="stone" href="https://ascii-sharks-two.vercel.app">
+        <div class="rip">rip</div>
+        <div class="name">ascii sharks</div>
+        <div class="epitaph">Fish and sharks drawn as ASCII on a canvas. Zero dependencies.</div>
+        <span class="url">ascii-sharks-two.vercel.app</span>
+      </a>
+    </div>
+    <div class="plot" style="--tilt:2deg">
+      <a class="stone" href="https://transformer-visual.vercel.app">
+        <div class="rip">rip</div>
+        <div class="name">transformer</div>
+        <div class="epitaph">Scroll-built diagram of the Transformer. Click a block for the formula.</div>
+        <span class="url">transformer-visual.vercel.app</span>
+      </a>
+    </div>
+    <div class="plot" style="--tilt:-1.4deg">
+      <a class="stone" href="https://asci-sepia.vercel.app">
+        <div class="rip">rip</div>
+        <div class="name">ASCII studio</div>
+        <div class="epitaph">Upload an image, turn it into ASCII, tweak the width, download it.</div>
+        <span class="url">asci-sepia.vercel.app</span>
+      </a>
+    </div>
+    <div class="plot" style="--tilt:1.2deg">
+      <a class="stone" href="https://superlative-dango-baf2ea.netlify.app/">
+        <div class="rip">rip</div>
+        <div class="name">snake</div>
+        <div class="epitaph">Classic snake. Arrow keys or WASD. The live one runs in the browser.</div>
+        <span class="url">superlative-dango-baf2ea.netlify.app</span>
+      </a>
+    </div>
+    <div class="plot" style="--tilt:-1.8deg">
+      <a class="stone" href="https://manabu-three.vercel.app">
+        <div class="rip">rip</div>
+        <div class="name">Manabu</div>
+        <div class="epitaph">Learn it. Say it back. Find out what you actually understood.</div>
+        <span class="url">manabu-three.vercel.app</span>
+      </a>
+    </div>
+    <div class="plot" style="--tilt:-0.8deg">
+      <a class="stone" href="https://trae-hackathon-three.vercel.app">
+        <div class="rip">rip</div>
+        <div class="name">Dev Reality</div>
+        <div class="epitaph">Hackathon dashboard. Productivity, GitHub growth, code mood.</div>
+        <span class="url">trae-hackathon-three.vercel.app</span>
+      </a>
+    </div>
+    <div class="plot" style="--tilt:2.4deg">
+      <a class="stone" href="https://water-ring-toss-liart.vercel.app">
+        <div class="rip">rip</div>
+        <div class="name">Water Ring Toss</div>
+        <div class="epitaph">A browser version of the classic handheld water ring toss toy.</div>
+        <span class="url">water-ring-toss-liart.vercel.app</span>
+      </a>
+    </div>
+  </main>
+  <div class="ground" aria-hidden="true"></div>
+  <footer>
+    <span>parthakk07 · deployed side projects, not the portfolio</span>
+    <a href="https://portfolio-nenj.onrender.com/">the living one is elsewhere</a>
+  </footer>
+</body>
+</html>
