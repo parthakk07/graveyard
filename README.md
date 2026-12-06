@@ -1,6 +1,8 @@
 # Graveyard
 
-Side projects with a live link. The portfolio is not buried here.
+**Live:** https://graveyard-seven.vercel.app
+
+Side projects with a live link.
 
 One file: `index.html`. No install, no build. Open it in a browser, or serve the folder. Each stone is a deployed project. The carve is the name. The green line under it is the live URL.
 
@@ -17,5 +19,3 @@ Repo: https://github.com/parthakk07/graveyard
 - [Manabu](https://manabu-three.vercel.app). Learn it. Say it back. Find out what you actually understood.
 - [Dev Reality](https://trae-hackathon-three.vercel.app). Hackathon dashboard. Productivity, GitHub growth, code mood.
 - [Water Ring Toss](https://water-ring-toss-liart.vercel.app). A browser version of the classic handheld water ring toss toy.
-
-The page points the portfolio somewhere else: https://portfolio-nenj.onrender.com/
